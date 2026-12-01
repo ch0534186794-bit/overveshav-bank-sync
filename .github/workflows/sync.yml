@@ -1,0 +1,28 @@
+name: Sync bank to overveshav
+
+on:
+  schedule:
+    # Every day at 04:30 UTC (06:30 or 07:30 in Israel).
+    - cron: "30 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # Make sure the Chrome that the scraper drives is installed, even if npm skipped its install script.
+      - run: npx puppeteer browsers install chrome
+      - run: node sync.mjs
+        env:
+          OVERVESHAV_KEY: ${{ secrets.OVERVESHAV_KEY }}
+          BANK_ACCOUNTS: ${{ secrets.BANK_ACCOUNTS }}

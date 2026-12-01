@@ -1,0 +1,11 @@
+{
+  "name": "overveshav-bank-sync",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "sync": "node sync.mjs"
+  },
+  "dependencies": {
+    "israeli-bank-scrapers": "6.13.0"
+  }
+}
